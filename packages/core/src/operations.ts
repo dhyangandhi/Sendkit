@@ -33,6 +33,12 @@ export async function sendTelegramMessage(
   );
   
   if (!response.ok || !data.ok || !data.result) {
+    if (response.status === 404 && data.description === "Not Found") {
+      throw new Error(
+        `Telegram chat ${parsedInput.chatId} was not found for this bot. Ask the recipient to open the bot and send /start, then retry with that chat ID.`,
+      );
+    }
+
     throw new Error(data.description ?? "Telegram message request failed");
   }
 
