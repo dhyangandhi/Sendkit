@@ -16,7 +16,7 @@ function writeTelegramBotToken(token: string) {
   writeFileSync(configPath, `${JSON.stringify({ telegramBotToken: token }, null, 2)}\n`, {
     mode: 0o600,
   });
-};
+}
 
 function getTelegramBotToken() {
   if (!existsSync(configPath)) {
@@ -31,20 +31,18 @@ function getTelegramBotToken() {
   }
 
   return token;
-};
+}
 
-program
-  .name("sendkit")
-  .description("SendKit CLI backed by sendkit-core")
+program.name("sendkit").description("SendKit CLI backed by sendkit-core");
 
 program
   .command("init")
   .description("Configure Sendkit CLI local settings")
   .requiredOption("--telegram-bot-token <botToken>", "Telegram bot token")
-  .action(async (options: {telegramBotToken: string}) => {
+  .action(async (options: { telegramBotToken: string }) => {
     writeTelegramBotToken(options.telegramBotToken);
     console.log(`Saved Sendkit CLI config to ${configPath}`);
-  })
+  });
 
 program
   .command("telegram")
@@ -52,7 +50,6 @@ program
   .argument("<chatId>", "Telegram chat ID")
   .argument("<message>", "Message text to send")
   .action(async (chatId: string, message: string) => {
-    
     const result = await sendTelegramMessage({
       botToken: getTelegramBotToken(),
       chatId,

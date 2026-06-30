@@ -7,13 +7,9 @@ import {
   fetchClerkAuthorizationServerMetadata,
   generateClerkProtectedResourceMetadata,
 } from "@clerk/mcp-tools/server";
-import {
-  sendTelegramMessage,
-  telegramMessageInputSchema,
-} from "sendkit-core";
+import { sendTelegramMessage, telegramMessageInputSchema } from "sendkit-core";
 
-const clerkPublishableKey: string | undefined =
-  process.env.CLERK_PUBLISHABLE_KEY;
+const clerkPublishableKey: string | undefined = process.env.CLERK_PUBLISHABLE_KEY;
 const clerkSecretKey: string | undefined = process.env.CLERK_SECRET_KEY;
 
 if (!clerkPublishableKey) {
@@ -53,10 +49,7 @@ app.get("/test", (c) => {
 });
 
 function protectedResourceMetadataUrl(c: Context) {
-  return new URL(
-    `/.well-known/oauth-protected-resource/mcp`,
-    c.req.url,
-  ).toString();
+  return new URL(`/.well-known/oauth-protected-resource/mcp`, c.req.url).toString();
 }
 
 function protectedResourceMetadata(c: Context, resourcePath: string) {
@@ -67,10 +60,7 @@ function protectedResourceMetadata(c: Context, resourcePath: string) {
 }
 
 function unauthorizedMcpResponse(c: Context) {
-  c.header(
-    "WWW-Authenticate",
-    `Bearer resource_metadata="${protectedResourceMetadataUrl(c)}"`,
-  );
+  c.header("WWW-Authenticate", `Bearer resource_metadata="${protectedResourceMetadataUrl(c)}"`);
 
   return c.json({ error: "Unauthorized" }, 401);
 }
@@ -100,14 +90,11 @@ app.options("/.well-known/openid-configuration", (c) => {
 });
 
 // Fixed metadata discovery endpoint
-app.get(
-  "/.well-known/oauth-protected-resource/mcp",
-  (c) => {
-    setOAuthMetadataCorsHeaders(c);
+app.get("/.well-known/oauth-protected-resource/mcp", (c) => {
+  setOAuthMetadataCorsHeaders(c);
 
-    return c.json(protectedResourceMetadata(c, "/mcp"));
-  },
-);
+  return c.json(protectedResourceMetadata(c, "/mcp"));
+});
 
 app.get("/.well-known/oauth-protected-resource", (c) => {
   setOAuthMetadataCorsHeaders(c);
@@ -165,7 +152,7 @@ async function handleMcpRequest(c: Context) {
       {
         error: "Missing TELEGRAM_BOT_TOKEN in environment variables",
       },
-      500
+      500,
     );
   }
 
@@ -205,7 +192,7 @@ async function handleMcpRequest(c: Context) {
         console.error(err);
         throw err;
       }
-    }
+    },
   );
 
   const transport = new WebStandardStreamableHTTPServerTransport({
@@ -223,17 +210,17 @@ async function handleMcpRequest(c: Context) {
 }
 
 // Main MCP communications endpoint
-app.all("/mcp", handleMcpRequest);
+app.all("/mcp", (c) => handleMcpRequest(c));
 
 // Some clients post to the configured base URL instead of appending /mcp.
-app.post("/", handleMcpRequest);
+app.post("/", (c) => handleMcpRequest(c));
 
 app.notFound((c) => {
   return c.json(
     {
       error: "Not found",
     },
-    404
+    404,
   );
 });
 
@@ -251,9 +238,7 @@ export default {
     const forwardedHost = req.headers.get("x-forwarded-host");
 
     if (forwardedProto) {
-      url.protocol = forwardedProto.endsWith(":")
-        ? forwardedProto
-        : `${forwardedProto}:`;
+      url.protocol = forwardedProto.endsWith(":") ? forwardedProto : `${forwardedProto}:`;
     }
     if (forwardedHost) url.host = forwardedHost;
 

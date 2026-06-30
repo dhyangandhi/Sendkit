@@ -8,7 +8,7 @@ import {
 } from "./schemas";
 
 export async function sendTelegramMessage(
-  input: TelegramMessageOption
+  input: TelegramMessageOption,
 ): Promise<TelegramMessageOutput> {
   const parsedInput = telegramMessageOptionSchema.parse(input);
 
@@ -17,21 +17,16 @@ export async function sendTelegramMessage(
     text: parsedInput.message,
   });
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${parsedInput.botToken}/sendMessage`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(requestBody),
+  const response = await fetch(`https://api.telegram.org/bot${parsedInput.botToken}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
     },
-  );
+    body: JSON.stringify(requestBody),
+  });
 
-  const data = telegramSendMessageResponseSchema.parse(
-    await response.json(),
-  );
-  
+  const data = telegramSendMessageResponseSchema.parse(await response.json());
+
   if (!response.ok || !data.ok || !data.result) {
     if (response.status === 404 && data.description === "Not Found") {
       throw new Error(

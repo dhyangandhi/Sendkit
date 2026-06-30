@@ -11,4 +11,3 @@ declare module "commander" {
     parse(argv?: string[]): void;
   }
 }
-
