@@ -7,7 +7,7 @@ import {
   fetchClerkAuthorizationServerMetadata,
   generateClerkProtectedResourceMetadata,
 } from "@clerk/mcp-tools/server";
-import { sendTelegramMessage, telegramMessageInputSchema } from "sendkit-core";
+import { sendTelegramMessage, telegramMessageInputSchema } from "@dhyangandhi1/sendkit-core";
 
 const clerkPublishableKey: string | undefined = process.env.CLERK_PUBLISHABLE_KEY;
 const clerkSecretKey: string | undefined = process.env.CLERK_SECRET_KEY;

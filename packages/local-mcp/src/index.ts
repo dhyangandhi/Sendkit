@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { telegramMessageInputSchema, sendTelegramMessage } from "../../core/src";
+import { telegramMessageInputSchema, sendTelegramMessage } from "@dhyangandhi1/sendkit-core";
 
 type TelegramMessageInput = z.infer<typeof telegramMessageInputSchema>;
 
