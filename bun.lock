@@ -38,10 +38,16 @@
     "packages/core": {
       "name": "@dhyangandhi1/sendkit-core",
       "version": "0.0.0",
+      "dependencies": {
+        "zod": "^4.4.3",
+      },
     },
     "packages/local-mcp": {
-      "name": "@dhyangandhi1/sendkit-macp",
-      "version": "0.0.0",
+      "name": "@dhyangandhi1/sendkit-mcp",
+      "version": "0.0.1",
+      "bin": {
+        "sendkit-mcp": "./dist/index.js",
+      },
       "dependencies": {
         "@dhyangandhi1/sendkit-core": "workspace:*",
         "@modelcontextprotocol/sdk": "^1.29.0",
@@ -71,7 +77,7 @@
 
     "@dhyangandhi1/sendkit-core": ["@dhyangandhi1/sendkit-core@workspace:packages/core"],
 
-    "@dhyangandhi1/sendkit-macp": ["@dhyangandhi1/sendkit-macp@workspace:packages/local-mcp"],
+    "@dhyangandhi1/sendkit-mcp": ["@dhyangandhi1/sendkit-mcp@workspace:packages/local-mcp"],
 
     "@emnapi/core": ["@emnapi/core@1.11.1", "", { "dependencies": { "@emnapi/wasi-threads": "1.2.2", "tslib": "^2.4.0" } }, "sha512-RSvbQmHzdKzNsLYa/wHrbc3KN4sYLKAdPZxqiM2HATqv/SBk2/ENSHpvXGaLOMcsAyz0poEGqkmmKYG3OWiJEQ=="],
 
