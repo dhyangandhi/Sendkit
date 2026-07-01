@@ -1,14 +1,33 @@
 {
   "name": "@dhyangandhi1/sendkit",
   "version": "0.0.0",
-  "private": true,
+  "bin": {
+    "sendkit": "./dist/index.mjs"
+  },
+  "files": [
+    "dist"  
+  ],
   "type": "module",
+  "main": "./dist/index.mjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "commander": "^15.0.0",
     "@dhyangandhi1/sendkit-core": "workspace:*",
     "zod": "^4.4.3"
   },
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "pack:dry": "bun run build && bun pm pack --dry-run",
+    "prepublishOnly": "bun run build"
   }
 }

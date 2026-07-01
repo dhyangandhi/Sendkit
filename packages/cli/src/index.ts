@@ -1,3 +1,4 @@
+#!/usr/bun/env node
 import { Command } from "commander";
 import { sendTelegramMessage } from "@dhyangandhi1/sendkit-core";
 import { homedir } from "node:os";

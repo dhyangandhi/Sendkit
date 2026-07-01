@@ -17,6 +17,9 @@
     "dev:cli": "bun run --filter packages/cli/src/index.ts",
     "dev:local-mcp": "bun run --filter packages/local-mcp/src/index.ts",
     "dev:remote-mcp": "bun run --filter apps/remote-mcp/src/index.ts",
+    "release:pack:core": "bun run --filter @dhyangandhi1/sendkit-core pack:dry",
+    "release:pack:cli": "bun run --filter @dhyangandhi1/sendkit pack:dry",
+    "release:pack:local-mcp": "bun run --filter @dhyangandhi1/sendkit-mcp pack:dry",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
