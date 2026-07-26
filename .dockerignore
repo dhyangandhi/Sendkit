@@ -1,0 +1,10 @@
+node_modules
+**/node_modules
+.git
+.agents
+.claude
+dist
+**/dist
+.env
+.env.local
+*.log

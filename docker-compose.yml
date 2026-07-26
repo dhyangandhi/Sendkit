@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # Local stdio MCP service
+  local-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sendkit-local-mcp
+    stdin_open: true
+    tty: true
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+
+  # Remote SSE/HTTP MCP service
+  remote-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sendkit-remote-mcp
+    command: bun run apps/remote-mcp/src/index.ts
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - CLERK_PUBLISHABLE_KEY=${CLERK_PUBLISHABLE_KEY}
+      - CLERK_SECRET_KEY=${CLERK_SECRET_KEY}
+    env_file:
+      - .env

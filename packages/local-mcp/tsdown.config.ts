@@ -11,6 +11,6 @@ export default defineConfig({
     outDir: "dist",
     outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
     deps: {
-        neverBundle: ["@dhyangandhi1/sendkit-core", "modelcontextprotocol/sdk", "zod"],
+        alwaysBundle: ["@dhyangandhi1/sendkit-core"],
     },
 })
